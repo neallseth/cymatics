@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111713">
-  <meta name="description" content="Generate a sine tone that steps back and forth across a frequency range.">
+  <meta name="description" content="Generate a fixed sine tone or sweep back and forth across a frequency range.">
   <title>Frequency Sweep</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -17,7 +17,7 @@
         <path d="M8 22h5l4-9 5 18 5-18 4 9h5" fill="none" stroke="#152016" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <h1>Frequency Sweep</h1>
-      <p>Play a tone that steps up and down between two frequencies.</p>
+      <p>Play a steady tone or sweep between two frequencies.</p>
     </header>
 
     <section class="monitor" aria-label="Playback monitor">
@@ -29,7 +29,7 @@
         <div id="status" class="status" role="status">Ready</div>
       </div>
       <canvas id="chart" aria-hidden="true"></canvas>
-      <div class="chart-labels" aria-hidden="true">
+      <div id="chart-labels" class="chart-labels" aria-hidden="true">
         <span id="chart-low">80 Hz</span>
         <span id="chart-high">120 Hz</span>
         <span id="chart-return">80 Hz</span>
@@ -37,6 +37,13 @@
     </section>
 
     <form id="controls">
+      <fieldset id="mode" class="mode">
+        <legend>Playback mode</legend>
+        <div class="mode-options">
+          <label><input type="radio" name="mode" value="sweep" checked><span>Sweep</span></label>
+          <label><input id="fixed-mode" type="radio" name="mode" value="fixed"><span>Fixed tone</span></label>
+        </div>
+      </fieldset>
       <fieldset id="settings">
         <legend>Sweep settings</legend>
         <div class="fields">
@@ -54,9 +61,18 @@
           </label>
         </div>
       </fieldset>
+      <fieldset id="fixed-settings" hidden disabled>
+        <label for="fixed-frequency">Frequency</label>
+        <div class="frequency-control">
+          <button id="frequency-down" type="button" class="frequency-step" aria-label="Decrease frequency by 1 Hz">−</button>
+          <span class="input"><input id="fixed-frequency" type="number" value="100" min="20" max="20000" step="any" aria-describedby="frequency-help" required><span>Hz</span></span>
+          <button id="frequency-up" type="button" class="frequency-step" aria-label="Increase frequency by 1 Hz">+</button>
+        </div>
+        <p id="frequency-help">Type a frequency or use ↑ and ↓ in the field to adjust by 1 Hz while playing.</p>
+      </fieldset>
       <p id="error" class="error" role="alert" hidden></p>
       <div class="transport">
-        <button id="play" type="submit"><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play sweep</span></button>
+        <button id="play" type="submit" formnovalidate><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play sweep</span></button>
         <div class="volume">
           <label for="volume">Volume</label>
           <input id="volume" type="range" min="0" max="100" value="20">

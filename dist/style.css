@@ -10,6 +10,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; }
 main { width: min(51rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(2rem, 7vh, 4.5rem) 0 3rem; }
 header { margin-bottom: 2rem; }
@@ -33,6 +34,21 @@ canvas { display: block; width: 100%; height: clamp(5rem, 15vw, 8rem); margin: .
 form { margin-top: 1rem; padding: clamp(1rem, 4vw, 1.75rem); background: #1a211b; border: 1px solid var(--line); border-radius: 1.25rem; }
 fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
 legend { font-size: 1.15rem; font-weight: 650; padding: 0; margin-bottom: 1rem; }
+.mode { margin-bottom: 1.25rem; }
+.mode legend { margin-bottom: .55rem; }
+.mode-options { display: inline-flex; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: .65rem; background: #111813; }
+.mode-options label { position: relative; }
+.mode-options input { position: absolute; opacity: 0; }
+.mode-options span { display: block; padding: .5rem .9rem; border-radius: .4rem; cursor: pointer; }
+.mode-options input:checked + span { background: #314630; color: var(--accent); }
+.mode-options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mode-options input:disabled + span { cursor: default; }
+#fixed-settings label { display: block; }
+.frequency-control { display: grid; grid-template-columns: auto minmax(0, 9rem) auto; justify-content: start; gap: .45rem; margin-top: .4rem; }
+.frequency-control .input { margin-top: 0; }
+button.frequency-step { min-width: 2.75rem; padding: 0; border: 1px solid #435143; background: #263527; color: var(--accent); font-size: 1.3rem; }
+button.frequency-step:hover { background: #344a34; }
+#frequency-help { margin: .6rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 .fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
 label { font-size: .875rem; color: #cbd5c8; }
 .input { display: flex; align-items: center; gap: .25rem; margin-top: .4rem; padding: 0 .7rem; border: 1px solid #435143; border-radius: .55rem; background: #111813; color: var(--muted); font: .85rem var(--mono); }
